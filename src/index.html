@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patch Viewer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 工具栏 -->
+        <div class="toolbar">
+            <button id="openBtn" class="btn">打开文件</button>
+            <div class="search-group">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="搜索..." class="search-input">
+                    <div class="search-options">
+                        <button id="caseSensitiveBtn" class="search-option-btn" title="区分大小写">Aa</button>
+                        <button id="wholeWordBtn" class="search-option-btn" title="全词匹配"><span class="underline-text">ab</span></button>
+                    </div>
+                </div>
+                <div class="search-scope-group">
+                    <button id="scopeNewBtn" class="scope-btn active" title="搜索新文件（右列）">新</button>
+                    <button id="scopeOldBtn" class="scope-btn" title="搜索旧文件（左列）">旧</button>
+                </div>
+                <span id="matchInfo" class="match-info"></span>
+                <button id="prevMatchBtn" class="nav-btn" title="上一个匹配 (Shift+F3)">▲</button>
+                <button id="nextMatchBtn" class="nav-btn" title="下一个匹配 (F3)">▼</button>
+            </div>
+            <span id="statsInfo" class="stats-info"></span>
+        </div>
+
+        <!-- 标签栏（多文件时显示） -->
+        <div class="tab-bar" id="tabBar" style="display: none;"></div>
+
+        <!-- 主内容区 -->
+        <div class="main-content">
+            <!-- 左侧文件树 -->
+            <div class="file-tree-panel" id="fileTreePanel">
+                <div class="panel-header">文件列表</div>
+                <div id="fileTree" class="file-tree"></div>
+            </div>
+
+            <!-- 可拖动分隔条 -->
+            <div class="splitter" id="splitter"></div>
+
+            <!-- 右侧 Diff 显示 -->
+            <div class="diff-panel">
+                <div class="panel-header">
+                    <span id="currentFile">选择左侧文件查看差异</span>
+                </div>
+                <div id="diffView" class="diff-view">
+                    <div class="diff-placeholder">拖放 .patch 或 .diff 文件到此处打开</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 状态栏 -->
+        <div class="status-bar">
+            <span id="statusText">就绪</span>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
